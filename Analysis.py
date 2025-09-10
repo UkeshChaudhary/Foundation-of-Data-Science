@@ -78,10 +78,6 @@ ttest_approach = ttest_ind(risk_times, avoid_times, equal_var=False)
 print(f"\nT-test for approach times:")
 print(f"Statistic = {ttest_approach.statistic:.3f}, p-value = {ttest_approach.pvalue:.2e}")
 
-# Mann-Whitney U test (non-parametric alternative)
-mannwhitney_approach = mannwhitneyu(risk_times, avoid_times, alternative='two-sided')
-print(f"Mann-Whitney U test: Statistic = {mannwhitney_approach.statistic}, p-value = {mannwhitney_approach.pvalue:.2e}")
-
 # Test 2: Chi-square test for reward success
 contingency_table = pd.crosstab(df1['risk'], df1['reward'])
 chi2_result = chi2_contingency(contingency_table)
